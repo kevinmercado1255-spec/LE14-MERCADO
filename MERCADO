@@ -1,0 +1,39 @@
+#include <stdio.h>
+
+int main() {
+ FILE *kev; 
+    char name[30], section[30], id[30];
+    int yes = 1;
+
+    kev = fopen("student records.txt", "a+");
+
+    if (kev == NULL) {
+        printf("Error opening file!\n");
+        return 1;
+    }
+
+    while (yes == 1) {
+        printf("\nEnter Student Number: ");
+        fgets(id, sizeof(id), stdin);
+
+        printf("\nEnter Complete Name: ");
+        fgets(name, sizeof(name), stdin);
+
+        printf("Enter Section: ");
+        fgets(section, sizeof(section), stdin);
+
+        fprintf(kev, "ID Number: %s", id);
+        fprintf(kev, "Name: %s", name);
+        fprintf(kev, "Section: %s\n", section);
+        fprintf(kev, "--------------------------\n");
+
+        printf("\nAdd Another Student? 1 to add another or 0 to stop ");
+        scanf("%d", &yes);
+        getchar();
+    }
+
+    fclose(kev);
+    printf("\nStudent records saved successfully!\n");
+
+    return 0;
+}
